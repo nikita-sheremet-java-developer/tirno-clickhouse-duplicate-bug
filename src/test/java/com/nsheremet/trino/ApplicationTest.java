@@ -45,21 +45,21 @@ public class ApplicationTest {
         + ")");
 
     extracted("CREATE TABLE generator.default.ns_mytable (\n"
-            + " mc varchar WITH (generator = '#{Name.first_name}_#{Name.last_name}'),\n"
-            + " ve decimal(38, 2),\n"
-            + " sd bigint,\n"
-            + " cd bigint,\n"
-            + " cgd integer ,\n"
-            + " sp varchar WITH (generator = '#{Currency.code}'),\n"
-            + " an varchar WITH (generator = '#{Currency.code}'),\n"
-            + " ie varchar WITH (generator = '#{Currency.code}'),\n"
-            + " vn varchar WITH (generator = '#{Currency.code}'),\n"
-            + " br varchar WITH (generator = '#{Currency.code}'),\n"
-            + " de varchar WITH (generator = '#{Currency.code}'),\n"
-            + " oy varchar WITH (generator = '#{Currency.code}'),\n"
-            + " wso varchar WITH (generator = '#{Currency.code}'),\n"
-            + " dde date )\n"
-        );
+        + " mc varchar WITH (generator = '#{Name.first_name}_#{Name.last_name}'),\n"
+        + " ve decimal(38, 2),\n"
+        + " sd bigint,\n"
+        + " cd bigint,\n"
+        + " cgd integer ,\n"
+        + " sp varchar WITH (generator = '#{Currency.code}'),\n"
+        + " an varchar WITH (generator = '#{Currency.code}'),\n"
+        + " ie varchar WITH (generator = '#{Currency.code}'),\n"
+        + " vn varchar WITH (generator = '#{Currency.code}'),\n"
+        + " br varchar WITH (generator = '#{Currency.code}'),\n"
+        + " de varchar WITH (generator = '#{Currency.code}'),\n"
+        + " oy varchar WITH (generator = '#{Currency.code}'),\n"
+        + " wso varchar WITH (generator = '#{Currency.code}'),\n"
+        + " dde date )\n"
+    );
     extracted("INSERT INTO iceberg.temp.ns_mytable\n"
         + "SELECT *\n"
         + "FROM generator.default.ns_mytable\n"
@@ -70,7 +70,7 @@ public class ApplicationTest {
         + "and cgd between 1 and 1000000\n"
         + "and dde between date '2020-01-01' and date '2025-01-01'\n"
         + "LIMIT 19481297");
-//    extracted("ALTER TABLE  iceberg.temp.ns_mytable EXECUTE optimize(file_size_threshold  => '1GB') ");
+    extracted("ALTER TABLE  iceberg.temp.ns_mytable EXECUTE optimize(file_size_threshold  => '1GB') ");
 
     extracted("CALL clickhouse.system.execute(query => 'CREATE DATABASE IF NOT EXISTS dev ON CLUSTER testcluster')");
     extracted("CALL clickhouse.system.execute(query => 'CREATE TABLE dev.ns_mytable_local on cluster testcluster\n"

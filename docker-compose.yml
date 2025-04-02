@@ -9,7 +9,7 @@ services:
       - net.ipv4.tcp_keepalive_intvl=75 &&
       - net.ipv4.tcp_keepalive_probes=10 &&
       - net.ipv4.tcp_keepalive_time=240
-    image: trinodb/trino:464
+    image: trinodb/trino:479
     deploy:
       resources:
         limits:
@@ -36,7 +36,7 @@ services:
       - net.ipv4.tcp_keepalive_intvl=75 &&
       - net.ipv4.tcp_keepalive_probes=10 &&
       - net.ipv4.tcp_keepalive_time=240
-    image: trinodb/trino:464
+    image: trinodb/trino:479
     deploy:
       mode: replicated
       replicas: 2
@@ -83,6 +83,7 @@ services:
       - ./docker-compose/clickhouse/clickhouse1/macros.xml:/etc/clickhouse-server/config.d/macros.xml
     depends_on:
       - zookeeper
+      - mc-job
 
   clickhouse2:
     image: clickhouse/clickhouse-server:23.8
@@ -102,6 +103,7 @@ services:
       - ./docker-compose/clickhouse/clickhouse2/macros.xml:/etc/clickhouse-server/config.d/macros.xml
     depends_on:
       - zookeeper
+      - mc-job
 
   clickhouse3:
     image: clickhouse/clickhouse-server:23.8
@@ -121,7 +123,7 @@ services:
       - ./docker-compose/clickhouse/clickhouse3/macros.xml:/etc/clickhouse-server/config.d/macros.xml
     depends_on:
       - zookeeper
-
+      - mc-job
 
   metastore_db:
     image: postgres:11
